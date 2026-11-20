@@ -6,6 +6,7 @@
 #include "ship/controller/controldevice/controller/mapping/sdl/SDLAxisDirectionToButtonMapping.h"
 #include "ship/controller/controldeck/ControlDeck.h"
 #include "libultraship/libultra/controller.h"
+#include "libultraship/libultra/os.h"
 
 #define SCALE_IMGUI_SIZE(value) ((value / 13.0f) * ImGui::GetFontSize())
 
@@ -1414,7 +1415,7 @@ void InputEditorWindow::DrawSetDefaultsButton(uint8_t portIndex) {
 
 void InputEditorWindow::DrawElement() {
     ImGui::BeginTabBar("##ControllerConfigPortTabs");
-    for (uint8_t i = 0; i < 4; i++) {
+    for (uint8_t i = 0; i < MAXCONTROLLERS; i++) {
         DrawPortTab(i);
     }
     ImGui::EndTabBar();

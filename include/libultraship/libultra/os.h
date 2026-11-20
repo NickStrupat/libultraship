@@ -10,7 +10,10 @@
 #include "pi.h"
 #include "vi.h"
 
-#ifndef _HW_VERSION_1
+#if defined(LUS_MAX_PORTS)
+// Set by the LUS_MAX_PORTS CMake option: ports beyond the N64's four for games that want more players.
+#define MAXCONTROLLERS LUS_MAX_PORTS
+#elif !defined(_HW_VERSION_1)
 #define MAXCONTROLLERS 4
 #else
 #define MAXCONTROLLERS 6

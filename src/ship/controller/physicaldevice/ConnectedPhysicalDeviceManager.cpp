@@ -1,6 +1,10 @@
 #include "ship/controller/physicaldevice/ConnectedPhysicalDeviceManager.h"
 #include <spdlog/spdlog.h>
 
+#ifndef LUS_MAX_PORTS
+#define LUS_MAX_PORTS 4
+#endif
+
 namespace Ship {
 ConnectedPhysicalDeviceManager::ConnectedPhysicalDeviceManager() {
 }
@@ -100,7 +104,8 @@ void ConnectedPhysicalDeviceManager::RefreshConnectedSDLGamepads() {
         mConnectedSDLGamepads[instanceId] = gamepad;
         mConnectedSDLGamepadNames[instanceId] = gamepadName;
 
-        for (uint8_t port = 1; port < 4; port++) {
+        // Every port but the first ignores a new gamepad until it is assigned there.
+        for (uint8_t port = 1; port < LUS_MAX_PORTS; port++) {
             mIgnoredInstanceIds[port].insert(instanceId);
         }
     }

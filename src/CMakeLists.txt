@@ -142,6 +142,8 @@ endif()
 #=================== Compile Options & Defs ===================
 
 target_compile_definitions(libultraship PRIVATE ${GBI_UCODE})
+# Public: the game sizes its pad buffers by MAXCONTROLLERS, which os.h derives from this.
+target_compile_definitions(libultraship PUBLIC LUS_MAX_PORTS=${LUS_MAX_PORTS})
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
     target_compile_definitions(${PROJECT_NAME} PRIVATE
