@@ -1,6 +1,7 @@
 #include "ship/Context.h"
 #include "ship/controller/controldevice/controller/mapping/keyboard/KeyboardScancodes.h"
 #include <cstring>
+#include <filesystem>
 #include <iostream>
 #include <SDL2/SDL.h>
 #include <spdlog/sinks/rotating_file_sink.h>
@@ -550,17 +551,18 @@ std::string Context::GetAppDirectoryPath(const std::string& appName) {
 #endif
 
 #if defined(__APPLE__)
-    FolderManager foldermanager;
     if (char* fpath = std::getenv("SHIP_HOME")) {
-        const char* appBundleID = strrchr(fpath, '/');
-        if (appBundleID != nullptr) {
-            foldermanager.CreateAppSupportDirectory(appBundleID + 1);
-        }
-        if (fpath[0] == '~') {
+        std::string path(fpath);
+        if (path[0] == '~') {
             const char* home = getenv("HOME") ? getenv("HOME") : getpwuid(getuid())->pw_dir;
-            return std::string(home) + std::string(fpath).substr(1);
+            path = std::string(home) + path.substr(1);
         }
-        return std::string(fpath);
+        // Make the settings folder itself, wherever it is. This used to make
+        // "Application Support/<last part of SHIP_HOME>", which is the same folder only when
+        // SHIP_HOME is inside Application Support: every other SHIP_HOME left an empty folder there.
+        std::error_code ec;
+        std::filesystem::create_directories(path, ec);
+        return path;
     }
 #endif
 
